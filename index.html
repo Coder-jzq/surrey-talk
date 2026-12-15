@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fc">
+<title>Surrey Talk · 萨里大学情景英语</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./lessons.js"></script>
+<script defer src="./cast.js"></script>
+<script defer src="./score.js"></script>
+<script defer src="./media.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap head">
+  <div class="brand"><img src="./mark.svg" alt="" width="36" height="36">Surrey <span>Talk</span></div>
+  <div class="tagline">萨里大学情景英语</div>
+  <div class="today"><i data-icon="flame"></i>今日已练 <strong id="today">0</strong> 句</div>
+  <button class="help bare" data-action="help" aria-label="使用帮助"><i data-icon="help"></i><span>使用帮助</span></button>
+ </div>
+</header>
+<main class="wrap">
+ <div id="shade" hidden data-action="close"></div>
+ <aside id="catalog" class="panel" aria-label="对话目录">
+  <div class="cap">
+    <h2>对话列表</h2><small id="count">100</small>
+    <button class="bare" id="fav" data-action="filter" aria-pressed="false" aria-label="只看收藏"><i data-icon="star"></i>收藏</button>
+    <button class="bare mobile" data-action="close" aria-label="关闭列表"><i data-icon="close"></i></button>
+  </div>
+  <label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="搜索课号、标题或对话" aria-label="搜索课号、标题或对话" autocomplete="off"></label>
+  <nav id="list" aria-label="选择对话"></nav>
+ </aside>
+ <section id="desk" aria-label="学习区">
+  <div class="mobile quick"><button class="bare" data-action="menu" aria-controls="catalog"><i data-icon="list"></i>对话列表</button><span id="mobileNumber"></span><button class="bare" id="mobileStar" data-action="star"></button></div>
+  <article class="hero" id="hero"></article>
+  <div class="panel lesson">
+    <nav id="tabs" aria-label="学习模式">
+      <button class="tab" data-mode="listen"><i data-icon="headphones"></i>听对话</button>
+      <button class="tab" data-mode="practice"><i data-icon="mic"></i>跟读练习</button>
+      <button class="tab" data-mode="test"><i data-icon="users"></i>角色测试</button>
+      <label class="select" id="displayLabel"><i data-icon="translate"></i><select aria-label="字幕显示" id="display"><option value="both">中英对照</option><option value="en">仅英文</option><option value="zh">仅中文</option></select><i data-icon="down"></i></label>
+    </nav>
+    <div id="view" tabindex="-1"></div>
+    <div id="transport"></div>
+  </div>
+ </section>
+</main>
+<dialog id="info">
+ <div class="modalHead"><h2>练习指南</h2><button class="bare" data-action="dismiss" aria-label="关闭使用帮助"><i data-icon="close"></i></button></div>
+ <h3>先听一遍</h3><p>点单句右侧的播放键，或从底部连续播放。可切换字幕和语速。点星标把想复习的课加入收藏。</p>
+ <h3>跟读和打分</h3><p>先听示范，再点录音。读完点结束，即可回放和重录。发音参考分综合比较录音的声学特征、节奏和识别到的单词，适合对照练习，不能代替专业音标评测。人名、口音或环境噪声可能影响结果。</p>
+ <h3>选一个角色试试</h3><p>A 先开口，B 先听搭档。每轮先听声音，需要时再点字幕或回答提示。每个角色有 10 次发言，最后可以重练薄弱句或换角色。</p>
+ <h3>录音与隐私</h3><p>请用 HTTPS 或本机 localhost 打开，允许麦克风。首次进入练习会加载约 45 MB 的本地英语识别组件。加载中或不可用时，仅比较示范音频与录音。录音留在本页内存，切换题目即清除。收藏和分数只保存在本浏览器。今日已练按不同台词计数。</p>
+ <p class="note">示范音频为英式英语合成语音。情景为原创练习，非校方公告。</p>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请启用 JavaScript 以选择课程和播放对话。</noscript>
+</body>
+</html>
